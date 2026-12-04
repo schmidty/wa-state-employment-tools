@@ -154,8 +154,8 @@ def interactive_other(data: dict[str, str], contact_num: int) -> dict[str, str]:
     yn = input("Does this look accurate [y=yes, n=no, default=n]? ") or "n"
     if yn == "y":
         return data
-
-    return None
+    sys.exit(1)
+    
 
 
 def interactive_worksource(data: dict[str, str], contact_num: int) -> dict[str, str] | None:
@@ -171,7 +171,7 @@ def interactive_worksource(data: dict[str, str], contact_num: int) -> dict[str, 
     if yn == "y":
         return data
     # Incorrect entries as decided by the user... if new file then delete it.
-    return None
+    sys.exit(1)
 
 
 def interactive_employer_contact(data: dict[str, str], contact_num: int) -> dict[str, str] | None:
@@ -227,18 +227,32 @@ def interactive_employer_contact(data: dict[str, str], contact_num: int) -> dict
         "\nYou made the following choices. Should answers be used?\n===================================="
     )
 
-    # Verify entries (we show raw keys and values here)
+    # Get specific entries (we show raw keys and values here)
+    count = 0
+    contact_num_start = 3
     for k, v in data.items():
-        if v != "" or v == True:
-            print(f"{remove_numbers(k)}  :{display_activity(v)}:")
+        count += 1
+        if k[0:14].lower() == f"contact date {contact_num}":
+            print("hit start: ", k[0:14])
+            contact_num_start = count
+
+    contact_num_end = contact_num_start + 17
+    print(f"contact_num: {contact_num}, start: {contact_num_start}, end: {contact_num_end}") 
+
+    # Display specific "contact number" entries for verification
+    count = 0
+    for k, v in data.items():
+        count += 1
+        if count >= contact_num_start and count < contact_num_end and v != "" and v != 'Off':
+                print(f"{remove_numbers(k)}  :{display_activity(v)}:")
 
     commit = (
-        input("====================================\nUse this? [y=Yes/N=No] ") or "n"
+        input("====================================\nUse this? [y=Yes/n=No] ") or "n"
     )
     if commit == "y":
         return data
     # Incorrect entries as decided by the user... if new file then delete it.
-    return None
+    sys.exit(1)
 
 
 
@@ -269,6 +283,8 @@ def display_activity(v: str) -> str:
         case "Application#2FResume#201":
             return "Application Resume"
         case "Application#2Fresume#201":
+            return "Application Resume"
+        case "Application#2Fresume":
             return "Application Resume"
         case "Employer#20contact":
             return "Employer Contact"
