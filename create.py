@@ -233,11 +233,9 @@ def interactive_employer_contact(data: dict[str, str], contact_num: int) -> dict
     for k, v in data.items():
         count += 1
         if k[0:14].lower() == f"contact date {contact_num}":
-            print("hit start: ", k[0:14])
             contact_num_start = count
 
     contact_num_end = contact_num_start + 17
-    print(f"contact_num: {contact_num}, start: {contact_num_start}, end: {contact_num_end}") 
 
     # Display specific "contact number" entries for verification
     count = 0
