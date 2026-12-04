@@ -309,6 +309,10 @@ def split_up_name(v: str) -> str:
     if v == "":
         return ""
     parts = v.split()
+    if len(parts) != 3:
+        # First and Last name only
+        return f"{parts[1]}, {parts[0]}"
+    # First, middle and last name
     return f"{parts[2]}, {parts[0]} {parts[1]}"
 
 
