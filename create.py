@@ -230,12 +230,14 @@ def interactive_employer_contact(data: dict[str, str], contact_num: int) -> dict
     # Get specific entries (we show raw keys and values here)
     count = 0
     contact_num_start = 3
-    for k, v in data.items():
-        count += 1
-        if k[0:14].lower() == f"contact date {contact_num}":
-            contact_num_start = count
+    contact_num_end = 27
 
-    contact_num_end = contact_num_start + 17
+    if contact_num == 2:
+        contact_num_start = 28
+        contact_num_end = 51
+    elif contact_num == 3:
+        contact_num_start = 52
+        contact_num_end = 87
 
     # Display specific "contact number" entries for verification
     count = 0
